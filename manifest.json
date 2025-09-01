@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Gmarket自动刷单助手",
+  "version": "1.0",
+  "description": "自动执行Gmarket平台的刷单操作",
+  "permissions": [
+    "tabs",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.gmarket.co.kr/*",
+    "https://signinssl.gmarket.co.kr/*",
+    "https://checkout.gmarket.co.kr/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+	    "https://*.gmarket.co.kr/*",
+        "https://signinssl.gmarket.co.kr/*",
+        "https://checkout.gmarket.co.kr/*"
+		],
+      "js": ["content.js"],
+      "run_at": "document_end",
+	  "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["lib/xlsx.full.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

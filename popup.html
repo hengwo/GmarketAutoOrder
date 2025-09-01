@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Gmarket自动刷单助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Gmarket自动刷单助手</h1>
+    
+    <div class="section">
+      <h2>导入刷单任务</h2>
+      <input type="file" id="excelFile" accept=".xlsx, .xls">
+      <button id="importBtn">导入Excel</button>
+      <div class="file-requirements">
+        <p>Excel文件需包含以下列：产品URL, 购买选项1, 购买选项2, 购买数量, 收件人姓名, 收件人电话, 收件人地址1, 收件人地址2, 收件人邮编, 收件人通关码</p>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>任务队列 <span id="taskCount">(0)</span></h2>
+      <div id="taskList" class="task-list">没有任务</div>
+      <div class="controls">
+        <button id="startBtn">开始执行</button>
+        <button id="pauseBtn" disabled>暂停</button>
+        <button id="clearBtn">清空队列</button>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>执行日志</h2>
+      <div id="logArea" class="log-area"></div>
+      <button id="clearLogBtn">清空日志</button>
+    </div>
+    
+    <div class="section">
+      <h2>设置</h2>
+      <label>
+        <input type="checkbox" id="randomDelay" checked> 随机延迟 (1-5秒)
+      </label>
+      <label>
+        <input type="checkbox" id="humanLike" checked> 模拟人类操作
+      </label>
+      <label>
+        延迟时间(毫秒):
+        <input type="number" id="minDelay" value="1000" min="500" max="10000"> -
+        <input type="number" id="maxDelay" value="3000" min="1000" max="15000">
+      </label>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
